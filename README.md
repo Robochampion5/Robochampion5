@@ -7,7 +7,6 @@ A developer focused on algorithmic problem-solving, software architecture, and u
 ### 🛠️ Tech Stack & Tools
 
 - **Languages:** C, C++, Python
-- **Frameworks & Libraries:** 
 - **Tools & Platforms:** Git, GitHub, Figma, Linux
 - **Core Areas:** Data Structures & Algorithms, Systems Architecture, UI/UX Design
 
