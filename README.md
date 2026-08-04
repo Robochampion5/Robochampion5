@@ -12,7 +12,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
 **Systems & Architecture**  
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)<br>
 *Currently developing: Vector Dot Product simulations and underlying hardware architecture models.*
 
 **Infrastructure & Deployment**  
@@ -21,7 +21,7 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
 **Design & UI/UX**  
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
+![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)<br>
 *Recent work: Sponsorship decks, promotional campaigns, and team reveal architectures.*
 
 ---
@@ -30,12 +30,7 @@
 
 <!-- Replace the link below with your actual LeetCode profile URL -->
 <p align="left">
-  <a href="https://leetcode.com/your-profile-here" target="_blank">
+  <a href="https://leetcode.com/u/MjceWHm6rC/" target="_blank">
     <img src="https://img.shields.io/badge/-LeetCode_Profile-FFA116?style=for-the-badge&logo=LeetCode&logoColor=black" alt="LeetCode"/>
   </a>
-</p>
-
-<p align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=Robochampion5&show_icons=true&theme=radical" alt="GitHub Stats" height="150"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Robochampion5&layout=compact&theme=radical" alt="Top Languages" height="150"/>
 </p>
