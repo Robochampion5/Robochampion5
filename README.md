@@ -13,7 +13,7 @@
 
 **Systems & Architecture**  <br><br>
 ![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)<br>
-*Currently developing: Vector Dot Product simulations and underlying hardware architecture models.*
+
 
 **Infrastructure & Deployment**  <br><br>
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
