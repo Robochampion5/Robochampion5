@@ -1,36 +1,20 @@
-<h1 align="center">Hi, I'm Adarsh Singh 👋</h1>
-<h3 align="center">Integrated M.Tech Student @ IIIT Bangalore</h3>
+<div align="center">
 
----
+<img src="./assets/room.svg" width="100%" alt="Pixel-art desk with my contribution skyline and latest commits" />
 
-### 🛠️ Tech Stack & Ecosystem<br>
+</div>
 
-**Core Languages**  <br><br>
-![C++](https://img.shields.io/badge/C++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+[GitHub](https://github.com/Robochampion5) · [LinkedIn](https://linkedin.com/in/adarsh-singh-0929233b9) · [LeetCode](https://leetcode.com/u/MjceWHm6rC/)
 
-**Systems & Architecture**  <br><br>
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)<br>
+<img src="./assets/about.svg" width="100%" alt="About Adarsh Singh" />
+<img src="./assets/stats.svg" width="100%" alt="GitHub stats" />
+<img src="./assets/projects-title.svg" width="100%" alt="Projects" />
 
-
-**Infrastructure & Deployment**  <br><br>
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-
-**Design & UI/UX**  <br><br>
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)<br>
-*Recent work: Sponsorship decks, promotional campaigns, and team reveal architectures.*
-
----
-
-### 📈 Metrics & Validation
-
-<!-- Replace the link below with your actual LeetCode profile URL -->
-<p align="left">
-  <a href="https://leetcode.com/u/MjceWHm6rC/" target="_blank">
-    <img src="https://img.shields.io/badge/-LeetCode_Profile-FFA116?style=for-the-badge&logo=LeetCode&logoColor=black" alt="LeetCode"/>
-  </a>
+<p align="center">
+  <a href="https://github.com/Robochampion5/Nyaya_Setu"><img src="./assets/project-1.svg" width="49%" alt="Nyaya_Setu" /></a>
+  <a href="https://github.com/Robochampion5/Shared_Scoop_Mobile_App"><img src="./assets/project-2.svg" width="49%" alt="Shared_Scoop_Mobile_App" /></a>
+  <a href="https://github.com/Robochampion5/Whisper_Slate"><img src="./assets/project-3.svg" width="49%" alt="Whisper_Slate" /></a>
+  <a href="https://github.com/Robochampion5/Vanilla-Fluid-Solver"><img src="./assets/project-4.svg" width="49%" alt="Vanilla-Fluid-Solver" /></a>
 </p>
+
+<img src="./assets/activity.svg" width="100%" alt="Contribution activity" />
