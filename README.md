@@ -6,15 +6,20 @@
 
 [GitHub](https://github.com/Robochampion5) · [LinkedIn](https://linkedin.com/in/adarsh-singh-0929233b9) · [LeetCode](https://leetcode.com/u/MjceWHm6rC/)
 
-<img src="./assets/about.svg" width="100%" alt="About Adarsh Singh" />
-<img src="./assets/stats.svg" width="100%" alt="GitHub stats" />
-<img src="./assets/projects-title.svg" width="100%" alt="Projects" />
+<p><img src="./assets/about.svg" width="100%" alt="About Adarsh Singh" /></p>
+
+<p><img src="./assets/stats.svg" width="100%" alt="GitHub stats" /></p>
+
+<p><img src="./assets/projects-title.svg" width="100%" alt="Projects" /></p>
 
 <p align="center">
-  <a href="https://github.com/Robochampion5/Nyaya_Setu"><img src="./assets/project-1.svg" width="49%" alt="Nyaya_Setu" /></a>
-  <a href="https://github.com/Robochampion5/Shared_Scoop_Mobile_App"><img src="./assets/project-2.svg" width="49%" alt="Shared_Scoop_Mobile_App" /></a>
-  <a href="https://github.com/Robochampion5/Whisper_Slate"><img src="./assets/project-3.svg" width="49%" alt="Whisper_Slate" /></a>
-  <a href="https://github.com/Robochampion5/Vanilla-Fluid-Solver"><img src="./assets/project-4.svg" width="49%" alt="Vanilla-Fluid-Solver" /></a>
+  <a href="https://github.com/Robochampion5/ParkNear_ParkingSpaceSolution"><img src="./assets/project-1.svg" width="48%" alt="ParkNear_ParkingSpaceSolution" /></a>&nbsp;
+  <a href="https://github.com/Robochampion5/Nyaya_Setu"><img src="./assets/project-2.svg" width="48%" alt="Nyaya_Setu" /></a>
 </p>
 
-<img src="./assets/activity.svg" width="100%" alt="Contribution activity" />
+<p align="center">
+  <a href="https://github.com/Robochampion5/Shared_Scoop_Mobile_App"><img src="./assets/project-3.svg" width="48%" alt="Shared_Scoop_Mobile_App" /></a>&nbsp;
+  <a href="https://github.com/Robochampion5/Whisper_Slate"><img src="./assets/project-4.svg" width="48%" alt="Whisper_Slate" /></a>
+</p>
+
+<p><img src="./assets/activity.svg" width="100%" alt="Contribution activity" /></p>

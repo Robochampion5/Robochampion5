@@ -17,10 +17,10 @@ NAME = "Adarsh Singh"
 TAGLINE = "Integrated M.Tech Student at IIIT Bangalore."
 # Used for the project cards. Order here = order on the profile.
 PROJECTS = {
+    "ParkNear_ParkingSpaceSolution": ["Parking marketplace demo for Indian", "cities, with Gemini-powered pricing."],
     "Nyaya_Setu": ["ADR suitability screening for", "India's district courts."],
     "Shared_Scoop_Mobile_App": ["Community pools that unlock wholesale", "prices on supplements."],
     "Whisper_Slate": ["Students whisper doubts; the teacher", "sees what to re-teach. Team project."],
-    "Vanilla-Fluid-Solver": ["Real-time 2D fluid simulation", "running on the GPU."],
 }
 # -----------------------------------------------------------------------------
 
@@ -117,13 +117,12 @@ def fetch_github(token):
     return {
         "location": u["location"] or "Bangalore",
         "followers": u["followers"]["totalCount"], 
-        "repos": u["repositories"]["totalCount"], "stars": sum(r["stargazerCount"] for r in repos),
+        "repos": u["repositories"]["totalCount"], 
         "repo_stars": {r["name"]: r["stargazerCount"] for r in repos},
         "year": cc["contributionCalendar"]["totalContributions"],
         "weeks": [[(d["date"], d["contributionCount"]) for d in w["contributionDays"]]
                   for w in cc["contributionCalendar"]["weeks"]],
         "log": [f"{r}: {m}" for _, r, m in commits[:8]],
-        "active": commits[0][1] if commits else next(iter(PROJECTS)),
     }
 
 
@@ -273,21 +272,21 @@ def robot(d, today):
 
 
 def about(d, today):
-    s = [card(1, 1, 998, 248), ptext("> ABOUT", 40, 38, 3, GREEN), text(NAME, 40, 108, 34, extra='font-weight="700"'),
-         text(TAGLINE, 40, 146, 18, "#c9d1d9"),
-         text(f"Latest work: {d['active']}.", 40, 174, 18, "#c9d1d9"),
-         text(f"{d['location']} · {d['repos']} public repositories · ★ {d['stars']} stars", 40, 210, 14, MUTED, MONO),
+    s = [card(1, 1, 998, 248), ptext("> ABOUT", 40, 38, 3, GREEN), text(NAME, 40, 126, 34, extra='font-weight="700"'),
+         text(TAGLINE, 40, 166, 18, "#c9d1d9"),
+         text(f"{d['location']} · {d['repos']} public repositories", 40, 204, 14, MUTED, MONO),
          robot(d, today)]
     save("about.svg", 1000, 250, "".join(s), f"About {NAME}. {TAGLINE}")
 
 
 def stats(d, best):
     days = sum(1 for w in d["weeks"] for _, c in w if c)
-    items = [(d["year"], "CONTRIBUTIONS"), (days, "ACTIVE DAYS"), (d["stars"], "STARS"), (best, "BEST STREAK")]
+    items = [(d["year"], "CONTRIBUTIONS"), (days, "ACTIVE DAYS"), (best, "BEST STREAK")]
     s = [card(1, 1, 998, 108)]
     for i, (v, label) in enumerate(items):
-        x = 40 + i * 250
-        s += [ptext(str(v), x, 22, 6, FG), ptext(label, x, 76, 3, MUTED)]
+        mid = (2 * i + 1) * 1000 // (2 * len(items))
+        s += [ptext(str(v), mid - pwidth(str(v), 6) // 2, 17, 6, FG),
+              ptext(label, mid - pwidth(label, 3) // 2, 71, 3, MUTED)]
     save("stats.svg", 1000, 110, "".join(s), ", ".join(f"{v} {l.lower()}" for v, l in items))
 
 
@@ -320,7 +319,6 @@ def activity(d, current, best):
     weeks = d["weeks"][-53:]
     days = [(date, c) for w in weeks for date, c in w]
     top = max([c for _, c in days] + [1])
-    busy = max(days, key=lambda x: x[1])
     last = max([date for date, c in days if c], default=None)
     nice = lambda iso: f"{dt.date.fromisoformat(iso):%d %b}" if iso else "none"
     shades = ["#1d232c", "#0e4429", "#006d32", "#26a641", "#39d353"]
@@ -333,10 +331,9 @@ def activity(d, current, best):
         month = [date for date, _ in w if date.endswith("-01")]
         if month and i < 51:
             s.append(text(f"{dt.date.fromisoformat(month[0]):%b}", 40 + i * 13, 82, 10, MUTED, MONO))
-    for i, (label, v) in enumerate([("CURRENT STREAK", f"{current} days"),
-                                    ("BUSIEST DAY", f"{busy[1]} on {nice(busy[0])}" if busy[1] else "none"),
+    for i, (label, v) in enumerate([("CURRENT STREAK", f"{current} day{'' if current == 1 else 's'}"),
                                     ("LAST ACTIVE", nice(last))]):
-        y = 48 + i * 55
+        y = 77 + i * 65
         s += [text(label, 772, y + 6, 12, MUTED, MONO, 'letter-spacing="2"'),
               text(v, 772, y + 34, 24, extra='font-weight="700"')]
     save("activity.svg", 1000, 230, "".join(s), f"{d['year']} contributions in the last year, best streak {best} days")
