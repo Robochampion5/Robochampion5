@@ -14,14 +14,17 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 # ---- Edit these -------------------------------------------------------------
 NAME = "Adarsh Singh"
-TAGLINE = "Integrated M.Tech Student at IIIT Bangalore."
-# Used for the project cards. Order here = order on the profile.
-PROJECTS = {
-    "ParkNear_ParkingSpaceSolution": ["Parking marketplace demo for Indian", "cities, with Gemini-powered pricing."],
-    "Nyaya_Setu": ["ADR suitability screening for", "India's district courts."],
-    "Shared_Scoop_Mobile_App": ["Community pools that unlock wholesale", "prices on supplements."],
-    "Whisper_Slate": ["Students whisper doubts; the teacher", "sees what to re-teach. Team project."],
-}
+INTRO = "Integrated M.Tech in CSE at IIIT Bangalore. I build AI tools, web apps and simulations."
+OPEN_TO = ""  # e.g. "summer 2027 internships"; adds a green "Open to ..." line when not empty
+LINKS = [("linkedin", "LinkedIn"), ("leetcode", "LeetCode"), ("parknear", "ParkNear live demo")]
+PRS = [("#114", "Docs fix"), ("#115", "Lint cleanup")]
+# (repo, card title, description lines). Order here = order on the profile.
+PROJECTS = [
+    ("Nyaya_Setu", "Nyaya_Setu", ["ADR suitability screening for", "India's district courts."]),
+    ("Shared_Scoop_Mobile_App", "Shared_Scoop_Mobile_App", ["Community pools that unlock wholesale", "prices on supplements."]),
+    ("Whisper_Slate", "Whisper_Slate", ["Students whisper doubts; the teacher", "sees what to re-teach."]),
+    ("ParkNear_ParkingSpaceSolution", "ParkNear", ["Parking marketplace: book a bay", "or list your spare space."]),
+]
 # -----------------------------------------------------------------------------
 
 BG, CARD, LINE = "#0d1117", "#161b22", "#262d36"
@@ -49,7 +52,7 @@ FONT = {k: v.replace(" ", "") for k, v in {
     "4": "00010 00110 01010 10010 11111 00010 00010", "5": "11111 10000 11110 00001 00001 10001 01110",
     "6": "00110 01000 10000 11110 10001 10001 01110", "7": "11111 00001 00010 00100 01000 01000 01000",
     "8": "01110 10001 10001 01110 10001 10001 01110", "9": "01110 10001 10001 01111 00001 00010 01100",
-    ">": "10000 01000 00100 00010 00100 01000 10000", " ": "00000 00000 00000 00000 00000 00000 00000",
+    "-": "00000 00000 00000 01110 00000 00000 00000", ">": "10000 01000 00100 00010 00100 01000 10000", " ": "00000 00000 00000 00000 00000 00000 00000",
 }.items()}
 
 
@@ -126,19 +129,15 @@ def fetch_github(token):
     }
 
 
-def streaks(weeks, today):
-    best = run = 0
+def streak(weeks, today):
     days = [(d, c) for w in weeks for d, c in w if d <= today]
-    for _, c in days:
-        run = run + 1 if c else 0
-        best = max(best, run)
     current = 0
     # an empty "today" does not break the streak yet
     for _, c in reversed(days[:-1] if days and not days[-1][1] else days):
         if not c:
             break
         current += 1
-    return current, best
+    return current
 
 
 def monthly(weeks, today):
@@ -235,59 +234,51 @@ def hero(d, now):
     save("room.svg", W, H, "".join(s), f"{NAME}: pixel-art desk with a contribution skyline and recent commits")
 
 
-def robot(d, today):
-    """The player card: level grows with contributions, mood follows recent activity."""
-    active = [date for w in d["weeks"] for date, c in w if c and date <= today.isoformat()]
-    idle = (today - dt.date.fromisoformat(max(active))).days if active else 999
-    level, xp = d["year"] // 25 + 1, d["year"] % 25
-    awake = idle <= 3
-    x0, y0 = 760, 18
-    s = [rect(x0, y0, 200, 214, "#0f1c36", f'rx="10" stroke="{GREEN}" stroke-width="2"')]
-    bot = [rect(838, 40, 44, 6, "#8b949e"), rect(857, 46, 6, 14, "#8b949e"),
-           f'<rect x="854" y="32" width="12" height="10" fill="{GREEN if awake else "#f2cc60"}"><animate '
-           'attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></rect>',
-           rect(818, 60, 84, 56, "#c9d1d9"), rect(808, 76, 10, 22, "#8b949e"), rect(902, 76, 10, 22, "#8b949e"),
-           rect(826, 68, 68, 40, "#161b22")]
-    for x in (836, 870):
-        if awake:
-            bot.append(f'<rect x="{x}" y="78" width="14" height="14" fill="#39d353"><animate attributeName="height" '
-                       'values="14;14;2;14" keyTimes="0;.9;.95;1" dur="3.5s" repeatCount="indefinite"/></rect>')
-        else:
-            bot.append(rect(x, 86, 14, 4, "#39d353"))
-    bot += [rect(848, 98, 24, 4, "#39d353"), rect(852, 116, 16, 6, "#8b949e"), rect(830, 122, 60, 36, "#3b82c4"),
-            rect(816, 126, 12, 28, "#8b949e"), rect(892, 126, 12, 28, "#8b949e"), rect(850, 132, 20, 14, "#f2cc60"),
-            rect(838, 158, 14, 12, "#8b949e"), rect(868, 158, 14, 12, "#8b949e")]
-    s.append('<g>' + "".join(bot) + '<animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" '
-             f'dur="{1.4 if awake else 4}s" repeatCount="indefinite"/></g>')
-    if not awake:
-        for i, (x, y) in enumerate([(918, 66), (930, 48), (942, 30)]):
-            s.append('<g opacity="0">' + ptext("Z", x, y, 2, FG) + '<animate attributeName="opacity" values="0;1;0" '
-                     f'dur="2.4s" begin="{i * .6}s" repeatCount="indefinite"/></g>')
-    mood = "CODING" if awake else "RECHARGING"
-    s.append(ptext(mood, 860 - pwidth(mood, 2) // 2, 176, 2, GREEN if awake else "#f2cc60"))
-    lv = f"LEVEL {level}"
-    s.append(ptext(lv, 860 - pwidth(lv, 2) // 2, 196, 2, FG))
-    s += [rect(776 + i * 17, 216, 14, 8, GREEN if i < xp * 10 // 25 else LINE) for i in range(10)]
-    return "".join(s)
+def intro():
+    badge = "HACKATHON WINNER - IDEAS FOR INDIA 2026"
+    h = 104 + (28 if OPEN_TO else 0)
+    s = [card(1, 1, 998, h - 2), text(INTRO, 40, 40, 18, "#c9d1d9"),
+         rect(40, 58, 34 + pwidth(badge, 2) + 10, 26, "#2d2410", 'rx="5" stroke="#f2cc60"'),
+         # pixel trophy: cup, handles, stem, base
+         rect(52, 63, 10, 7, "#f2cc60") + rect(50, 64, 2, 4, "#f2cc60") + rect(62, 64, 2, 4, "#f2cc60")
+         + rect(55, 70, 4, 4, "#f2cc60") + rect(52, 74, 10, 3, "#f2cc60"),
+         ptext(badge, 74, 64, 2, "#f2cc60")]
+    if OPEN_TO:
+        s.append(text(f"Open to {OPEN_TO}", 40, 114, 15, GREEN))
+    save("intro.svg", 1000, h, "".join(s), f"{INTRO} {badge.title()}")
 
 
-def about(d, today):
-    s = [card(1, 1, 998, 248), ptext("> ABOUT", 40, 38, 3, GREEN), text(NAME, 40, 126, 34, extra='font-weight="700"'),
-         text(TAGLINE, 40, 166, 18, "#c9d1d9"),
-         text(f"{d['location']} · {d['repos']} public repositories", 40, 204, 14, MUTED, MONO),
-         robot(d, today)]
-    save("about.svg", 1000, 250, "".join(s), f"About {NAME}. {TAGLINE}")
+def buttons():
+    for slug, label in LINKS:
+        w = 52 + 9 * len(label)
+        save(f"link-{slug}.svg", w, 44, rect(1, 1, w - 2, 42, CARD, f'rx="10" stroke="{LINE}" stroke-width="2"')
+             + rect(18, 18, 8, 8, GREEN) + text(label, 36, 28, 15, FG, MONO, 'font-weight="700"'), label)
 
 
-def stats(d, best):
-    days = sum(1 for w in d["weeks"] for _, c in w if c)
-    items = [(d["year"], "CONTRIBUTIONS"), (days, "ACTIVE DAYS"), (best, "BEST STREAK")]
-    s = [card(1, 1, 998, 108)]
+def stats(d):
+    items = [(d["year"], "CONTRIBUTIONS"), (d["repos"], "PUBLIC REPOS"), (1, "HACKATHON WIN"), (2, "MERGED PRS")]
+    s = [card(1, 1, 998, 110)] + [rect(250 * i, 22, 2, 66, LINE) for i in (1, 2, 3)]
     for i, (v, label) in enumerate(items):
-        mid = (2 * i + 1) * 1000 // (2 * len(items))
-        s += [ptext(str(v), mid - pwidth(str(v), 6) // 2, 17, 6, FG),
-              ptext(label, mid - pwidth(label, 3) // 2, 71, 3, MUTED)]
-    save("stats.svg", 1000, 110, "".join(s), ", ".join(f"{v} {l.lower()}" for v, l in items))
+        x = (37, 286, 536, 786)[i]
+        s += [ptext(str(v), x, 22, 6, FG), ptext(label, x, 80, 2, MUTED)]
+    save("stats.svg", 1000, 112, "".join(s), ", ".join(f"{v} {l.lower()}" for v, l in items))
+
+
+def title(name, label):
+    save(name, 1000, 50, ptext(label, 4, 11, 4, GREEN) + f'<line x1="{pwidth(label, 4) + 30}" y1="25" x2="1000" y2="25" '
+         f'stroke="{LINE}" stroke-width="2" stroke-dasharray="8 8"/>', label.lstrip("> ").title())
+
+
+def opensource():
+    s = [card(1, 1, 998, 150), text("PluginOS", 40, 56, 22, FG, MONO, 'font-weight="700"'),
+         text("Two pull requests merged upstream.", 40, 86, 16, MUTED),
+         text("github.com/LSDimi/PluginOS", 40, 116, 13, "#58a6ff", MONO)]
+    for i, (num, label) in enumerate(PRS):
+        y = 60 + i * 44
+        s += [text(num, 560, y, 16, MUTED, MONO), text(label, 620, y, 18),
+              rect(840, y - 22, 120, 30, "#271a42", 'rx="6" stroke="#a371f7"'),
+              ptext("MERGED", 900 - pwidth("MERGED", 2) // 2, y - 14, 2, "#a371f7")]
+    save("opensource.svg", 1000, 152, "".join(s), "PluginOS: two merged pull requests")
 
 
 def identicon(name, x, y, colour):
@@ -303,19 +294,16 @@ def identicon(name, x, y, colour):
 
 
 def projects(d):
-    save("projects-title.svg", 1000, 50, ptext("> PROJECTS", 4, 11, 4, GREEN)
-         + f'<line x1="256" y1="25" x2="1000" y2="25" stroke="{LINE}" stroke-width="2" stroke-dasharray="8 8"/>', "Projects")
-    colours = ["#3b82c4", "#3178c6", "#f2e05a", "#a371f7"]
-    for i, (name, desc) in enumerate(PROJECTS.items()):
-        size = 20 if len(name) < 22 else 18
-        s = [card(1, 1, 494, 188), identicon(name, 18, 38, colours[i % 4]),
-             text(name, 150, 55, size, font=MONO, extra='font-weight="700"')]
+    colours = ["#3b82c4", "#3178c6", "#f2e05a", "#3fb950"]
+    for i, (repo, name, desc) in enumerate(PROJECTS):
+        s = [card(1, 1, 494, 188), identicon(name, 18, 38, colours[i]),
+             text(name, 150, 55, 20 if len(name) < 22 else 18, font=MONO, extra='font-weight="700"')]
         s += [text(line, 150, 88 + n * 22, 15, MUTED) for n, line in enumerate(desc)]
-        s.append(text(f"★ {d['repo_stars'].get(name, 0)}", 150, 160, 18, GREEN, MONO, 'font-weight="700"'))
+        s.append(text(f"★ {d['repo_stars'].get(repo, 0)}", 150, 160, 18, GREEN, MONO, 'font-weight="700"'))
         save(f"project-{i + 1}.svg", 496, 190, "".join(s), f"{name}: {' '.join(desc)}")
 
 
-def activity(d, current, best):
+def activity(d, current):
     weeks = d["weeks"][-53:]
     days = [(date, c) for w in weeks for date, c in w]
     top = max([c for _, c in days] + [1])
@@ -334,18 +322,21 @@ def activity(d, current, best):
     for i, (label, v) in enumerate([("CURRENT STREAK", f"{current} day{'' if current == 1 else 's'}"),
                                     ("LAST ACTIVE", nice(last))]):
         y = 77 + i * 65
-        s += [text(label, 772, y + 6, 12, MUTED, MONO, 'letter-spacing="2"'),
-              text(v, 772, y + 34, 24, extra='font-weight="700"')]
-    save("activity.svg", 1000, 230, "".join(s), f"{d['year']} contributions in the last year, best streak {best} days")
+        s += [text(label, 772, y + 5, 12, MUTED, MONO, 'letter-spacing="2"'),
+              text(v, 772, y + 33, 24, extra='font-weight="700"')]
+    save("activity.svg", 1000, 230, "".join(s), f"Contribution activity: current streak {current} days, last active {nice(last)}")
 
 
 def render(d, now):
-    current, best = streaks(d["weeks"], now.date().isoformat())
     hero(d, now)
-    about(d, now.date())
-    stats(d, best)
+    intro()
+    buttons()
+    stats(d)
+    title("projects-title.svg", "> PROJECTS")
     projects(d)
-    activity(d, current, best)
+    title("opensource-title.svg", "> OPEN SOURCE")
+    opensource()
+    activity(d, streak(d["weeks"], now.date().isoformat()))
 
 
 if __name__ == "__main__":

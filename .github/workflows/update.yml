@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/update.yml"]
+    paths: ["scripts/**"]
 
 permissions:
   contents: write
